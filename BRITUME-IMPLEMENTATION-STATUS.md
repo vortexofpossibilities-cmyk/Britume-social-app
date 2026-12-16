@@ -67,3 +67,18 @@ The original uploaded `Britume-social-app-main.zip` remains a separate, unchange
 The source tree now includes a Facebook-style light theme, a simple five-item home navigation bar, Rooms with Supabase-backed public room creation/joining and real-time text chat, a Global Search launcher for public web/image/video/news searches, and a Supabase permission gate for feed publishing. See `BRITUME-SOCIAL-REDESIGN-README.md` for setup and limitations.
 
 This update has **not** been verified as a complete build: dependency installation timed out, so TypeScript typechecking, web export, Android build and live database tests remain outstanding. Room voice/video calls are not included; only the room text-chat workflow is implemented. Global Search opens DuckDuckGo in the browser rather than embedding external search results inside BRITUME. Apply the new SQL migration before testing Rooms or feed publisher permissions.
+
+## Social growth milestone — invite entry point
+
+Added `app/invite-friends.tsx` and linked it from More. The screen uses the device's native share sheet so a user can share an invitation through whichever messaging/social apps are installed, and links to the existing in-app Discover member search. It does not read contacts or import Facebook/Instagram/TikTok friend lists. It does not yet generate referral codes, track successful referrals, or provide a universal install/deep link; those require a verified app-store listing/domain and backend referral tables.
+
+## Requested social-feed work — not yet completed
+
+The following are planned, not claimed as working in this archive:
+- Mixed external-provider and BRITUME-member Home feed. Requires approved provider APIs/feeds, source attribution, caching/rate limits, and backend configuration.
+- Full-screen continuous video discovery combining external embeds and BRITUME-hosted uploads.
+- Download-to-gallery for eligible videos. External providers may prohibit downloads; Android media-library permissions and native-device testing are still required.
+- Persistent referral links and attribution.
+- Full friend import from other social networks. This is only possible where each platform offers an approved integration and the account grants permission.
+
+No live Supabase schema or provider integration has been changed in this milestone. This archive has not been typechecked or built; it must not be treated as a production release.
