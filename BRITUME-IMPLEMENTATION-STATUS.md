@@ -82,3 +82,27 @@ The following are planned, not claimed as working in this archive:
 - Full friend import from other social networks. This is only possible where each platform offers an approved integration and the account grants permission.
 
 No live Supabase schema or provider integration has been changed in this milestone. This archive has not been typechecked or built; it must not be treated as a production release.
+
+## Video and downloads milestone — 16 December 2026
+
+Changes added in this archive:
+- Added `src/lib/downloads.ts` to save BRITUME-hosted video files into the app's private local storage and persist a Downloads index on the device.
+- Added `app/downloads.tsx` to list local downloads, share the saved file location, and remove saved copies.
+- Added Download, Save and Share actions to the full-screen Reels player. Save uses the existing Supabase `post_saves` table; comments and likes continue to use the existing post interaction functions.
+- Added Videos & Reels and Downloads entries to More.
+
+Existing social-post code already supports text, photo and video posts through the Create screen and the Home feed. This milestone keeps those existing flows; it does not replace them.
+
+Important limits:
+- Downloads are saved in BRITUME's app-private storage, not automatically into the phone's public Gallery. Android gallery/media-library integration needs an additional permission flow and real-device testing.
+- The download action is currently available for BRITUME-hosted video media. It does not bypass restrictions on external providers, and no external video downloader has been added.
+- External posts/videos/news are not yet mixed into the Home feed. This requires selected provider APIs or permitted RSS/embed sources, attribution, provider credentials/configuration and backend caching. No third-party feed API is configured in this archive.
+- Rooms remain text-chat rooms; live voice/video calling is not implemented by this milestone.
+- This archive has only passed TypeScript transpilation syntax checks for the changed TypeScript files. Full dependency-based typechecking, web export, Android build, Supabase migration/RLS checks and device tests have not been run.
+
+
+## Global feed integration milestone — 16 December 2026
+
+Added `app/global-feed.tsx` with For You, Videos, Posts and News filters; it combines BRITUME public posts with normalized external feed items. Added `src/lib/globalFeed.ts`, which reads from a configurable trusted backend endpoint or the read-only `external_feed_items` Supabase table. Added the SQL migration `supabase/migrations/202612160002_external_global_feed.sql`, a More-menu entry, and `BRITUME-GLOBAL-FEED-SETUP.md` with the endpoint contract and provider setup requirements.
+
+This is integration-ready scaffolding, not a live external content integration. No provider credentials are present and no provider-specific API has been connected. Real external items appear only after the user configures a trusted backend or populates the Supabase table. Direct permitted HTTPS video files can play in the feed; other providers open their approved source/embed URL. Full provider-specific embedded players, OAuth and recommendation ranking still require provider setup and testing.
