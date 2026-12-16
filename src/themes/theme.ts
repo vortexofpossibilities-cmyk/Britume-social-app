@@ -5,61 +5,61 @@
 
 export const theme = {
   // Main background
-  bg: '#050914',
-  panel: '#0B1425',
-  panel2: '#101E34',
-  panel3: '#071020',
+  bg: '#F0F2F5',
+  panel: '#FFFFFF',
+  panel2: '#F7F8FA',
+  panel3: '#E4E6EB',
 
   // Text
-  text: '#F5F8FF',
-  muted: '#AABBD3',
-  liquidText: '#D5E1F2',
+  text: '#1C1E21',
+  muted: '#65676B',
+  liquidText: '#3E4042',
   textLight: '#FFFFFF',
 
   // Brand colours
-  cyan: '#087BFF',
-  blue: '#087BFF',
+  cyan: '#1877F2',
+  blue: '#1877F2',
   blueLight: '#55A8FF',
-  blueDark: '#064DAA',
+  blueDark: '#145DBF',
   purple: '#356DCE',
   purpleLight: '#75A9FF',
   gold: '#D9A83E',
   yellow: '#F1C66B',
 
   // Glass effects
-  glass: 'rgba(11, 20, 37, 0.96)',
-  glassLight: 'rgba(16, 30, 52, 0.92)',
-  glassBorder: 'rgba(8, 123, 255, 0.48)',
+  glass: 'rgba(255, 255, 255, 0.98)',
+  glassLight: 'rgba(247, 248, 250, 0.98)',
+  glassBorder: '#E4E6EB',
 
   // Borders and status
-  border: 'rgba(31,125,255,0.52)',
-  borderStrong: '#D9A83E',
+  border: '#E4E6EB',
+  borderStrong: '#1877F2',
   danger: '#D64545',
   success: '#20B878',
   warning: '#E9A928',
 
   // Claymorphism surfaces
-  clay: '#0B1425',
-  clayBlue: '#101E34',
-  clayPurple: '#13294A',
-  clayPressed: '#071020',
+  clay: '#FFFFFF',
+  clayBlue: '#F7F8FA',
+  clayPurple: '#E7F3FF',
+  clayPressed: '#E4E6EB',
 
   // Shadows
-  shadow: '#02050B',
-  shadowDark: '#02050B',
-  shadowLight: '#1C4F86',
+  shadow: '#DADDE2',
+  shadowDark: '#DADDE2',
+  shadowLight: '#FFFFFF',
 
   // Glow effects
-  glowBlue: 'rgba(8, 123, 255, 0.68)',
-  glowPurple: 'rgba(8, 123, 255, 0.28)',
-  glowGold: 'rgba(217, 168, 62, 0.48)',
+  glowBlue: 'rgba(24, 119, 242, 0.12)',
+  glowPurple: 'rgba(24, 119, 242, 0.08)',
+  glowGold: 'rgba(24, 119, 242, 0.08)',
 
   // Brand identity
-  milky: '#0B1425',
-  milkySoft: '#101E34',
-  oilBlue: '#087BFF',
-  oilGrey: '#AABBD3',
-  oilYellow: '#D9A83E',
+  milky: '#FFFFFF',
+  milkySoft: '#F7F8FA',
+  oilBlue: '#1877F2',
+  oilGrey: '#65676B',
+  oilYellow: '#1877F2',
   highlight: '#F1C66B',
 
   // Tier 6 shared clay styles
@@ -73,7 +73,7 @@ export const theme = {
     shadowRadius: 2,
     elevation: 0,
     borderWidth: 1,
-    borderColor: 'rgba(8,123,255,0.28)',
+    borderColor: '#E4E6EB',
   },
 
   clayRaised: {
@@ -83,7 +83,7 @@ export const theme = {
     shadowRadius: 2,
     elevation: 0,
     borderWidth: 1,
-    borderColor: 'rgba(8,123,255,0.34)',
+    borderColor: '#E4E6EB',
   },
 
   clayPressedStyle: {
@@ -93,6 +93,6 @@ export const theme = {
     shadowRadius: 1,
     elevation: 0,
     borderWidth: 1,
-    borderColor: 'rgba(217,168,62,0.45)',
+    borderColor: '#DADDE2',
   },
 };
