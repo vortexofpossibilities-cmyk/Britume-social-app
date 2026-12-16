@@ -417,6 +417,13 @@ function Create() {
       return;
     }
 
+    // Public feed publishing is restricted to members explicitly approved by BRITUME.
+    const { data: canPublish, error: permissionError } = await supabase.rpc('can_publish_britume_feed');
+    if (permissionError || canPublish !== true) {
+      showStatus('Feed publishing is currently limited to approved BRITUME publishers. You can still share photos and videos privately in chats.', 'error');
+      return;
+    }
+
     const text = content.trim();
 
     if (!text && media.length === 0) {

@@ -13,7 +13,7 @@ export default function TabLayout() {
         }}
       >
         <Tabs.Screen name="index" />
-        <Tabs.Screen name="create" />
+        <Tabs.Screen name="create" options={{ href: null }} />
         <Tabs.Screen name="games" options={{ href: null }} />
         <Tabs.Screen name="wallet" options={{ href: null }} />
         <Tabs.Screen name="discover" options={{ href: null }} />

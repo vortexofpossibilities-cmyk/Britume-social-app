@@ -26,9 +26,8 @@ function MoreScreen() {
     router.push('/settings' as never);
   };
 
-  const openAdvertise = () => {
-    router.push('/advertise' as never);
-  };
+  const openRooms = () => router.push('/rooms' as never);
+  const openGlobalSearch = () => router.push('/global-search' as never);
 
   const openInformation = () => {
     Alert.alert(
@@ -91,37 +90,15 @@ function MoreScreen() {
           />
         </Pressable>
 
-        <Pressable
-          onPress={openAdvertise}
-          accessibilityRole="button"
-          accessibilityLabel="Advertise on BRITUME"
-          style={({ pressed }) => [
-            styles.row,
-            pressed && styles.rowPressed,
-          ]}
-        >
-          <View style={styles.iconTile}>
-            <Ionicons
-              name="megaphone-outline"
-              size={21}
-              color={theme.cyan}
-            />
-          </View>
-
-          <View style={styles.advertiseTextContainer}>
-            <Text style={styles.rowText}>
-              Advertise on BRITUME
-            </Text>
-            <Text style={styles.advertiseSubtitle}>
-              Create and manage advertising campaigns
-            </Text>
-          </View>
-
-          <Ionicons
-            name="chevron-forward"
-            size={19}
-            color={theme.muted}
-          />
+        <Pressable onPress={openRooms} style={({ pressed }) => [styles.row, styles.rowDivider, pressed && styles.rowPressed]}>
+          <View style={styles.iconTile}><Ionicons name="people-outline" size={21} color={theme.cyan} /></View>
+          <Text style={styles.rowText}>BRITUME Rooms</Text>
+          <Ionicons name="chevron-forward" size={19} color={theme.muted} />
+        </Pressable>
+        <Pressable onPress={openGlobalSearch} style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
+          <View style={styles.iconTile}><Ionicons name="globe-outline" size={21} color={theme.cyan} /></View>
+          <Text style={styles.rowText}>Global Search</Text>
+          <Ionicons name="chevron-forward" size={19} color={theme.muted} />
         </Pressable>
       </View>
 

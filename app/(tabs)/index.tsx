@@ -803,6 +803,17 @@ function HomeScreen() {
         <Ionicons name="chevron-forward" size={19} color={theme.cyan} />
       </Pressable>
 
+      <View style={{ flexDirection: 'row', gap: 10, marginTop: 12, marginBottom: 16 }}>
+        <Pressable onPress={() => router.push('/rooms')} style={{ flex: 1, minHeight: 68, backgroundColor: theme.panel, borderRadius: 12, borderWidth: 1, borderColor: theme.border, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 9 }}>
+          <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: '#E7F3FF', alignItems: 'center', justifyContent: 'center' }}><Ionicons name="people" size={20} color="#1877F2" /></View>
+          <View style={{ flex: 1 }}><Text style={{ color: theme.text, fontWeight: '800', fontSize: 13 }}>Rooms</Text><Text style={{ color: theme.muted, fontSize: 11 }}>Talk together</Text></View>
+        </Pressable>
+        <Pressable onPress={() => router.push('/global-search')} style={{ flex: 1, minHeight: 68, backgroundColor: theme.panel, borderRadius: 12, borderWidth: 1, borderColor: theme.border, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 9 }}>
+          <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: '#E7F3FF', alignItems: 'center', justifyContent: 'center' }}><Ionicons name="globe-outline" size={20} color="#1877F2" /></View>
+          <View style={{ flex: 1 }}><Text style={{ color: theme.text, fontWeight: '800', fontSize: 13 }}>Global Search</Text><Text style={{ color: theme.muted, fontSize: 11 }}>Explore the web</Text></View>
+        </Pressable>
+      </View>
+
       <View style={styles.feedHeading}>
         <View>
           <Text style={styles.sectionTitle}>{t('posts')}</Text>
@@ -1112,7 +1123,7 @@ function HomeScreen() {
       ) : (
         <FlatList
           style={styles.screen}
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, { paddingBottom: 112 }]}
           data={feedRows}
           keyExtractor={item => item.id}
           ListHeaderComponent={Header}
@@ -1154,6 +1165,14 @@ function HomeScreen() {
           removeClippedSubviews={Platform.OS === 'android'}
         />
       )}
+
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 66, backgroundColor: theme.panel, borderTopWidth: 1, borderTopColor: theme.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', paddingBottom: Platform.OS === 'ios' ? 10 : 2, elevation: 12 }}>
+        <Pressable onPress={() => router.replace('/(tabs)')} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3 }}><Ionicons name="home" size={22} color="#1877F2"/><Text style={{ fontSize: 10, color: '#1877F2', fontWeight: '800' }}>Home</Text></Pressable>
+        <Pressable onPress={() => router.push('/messages')} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3 }}><Ionicons name="people-outline" size={22} color={theme.muted}/><Text style={{ fontSize: 10, color: theme.muted }}>Friends</Text></Pressable>
+        <Pressable onPress={() => router.push('/rooms')} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3 }}><Ionicons name="grid-outline" size={22} color={theme.muted}/><Text style={{ fontSize: 10, color: theme.muted }}>Rooms</Text></Pressable>
+        <Pressable onPress={() => router.push('/messages')} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3 }}><Ionicons name="chatbubble-ellipses-outline" size={22} color={theme.muted}/><Text style={{ fontSize: 10, color: theme.muted }}>Chats</Text></Pressable>
+        <Pressable onPress={() => router.push('/(tabs)/profile')} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 3 }}><Ionicons name="person-circle-outline" size={22} color={theme.muted}/><Text style={{ fontSize: 10, color: theme.muted }}>Profile</Text></Pressable>
+      </View>
 
       <Modal
         visible={selectedPost !== null}
