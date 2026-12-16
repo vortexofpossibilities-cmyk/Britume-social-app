@@ -60,3 +60,10 @@ Existing screens or SQL objects in the source tree are not proof that these feat
 ## Source integrity
 
 The original uploaded `Britume-social-app-main.zip` remains a separate, unchanged file. This working copy is not a substitute for a tested release candidate.
+
+
+## Social redesign update — 16 December 2026
+
+The source tree now includes a Facebook-style light theme, a simple five-item home navigation bar, Rooms with Supabase-backed public room creation/joining and real-time text chat, a Global Search launcher for public web/image/video/news searches, and a Supabase permission gate for feed publishing. See `BRITUME-SOCIAL-REDESIGN-README.md` for setup and limitations.
+
+This update has **not** been verified as a complete build: dependency installation timed out, so TypeScript typechecking, web export, Android build and live database tests remain outstanding. Room voice/video calls are not included; only the room text-chat workflow is implemented. Global Search opens DuckDuckGo in the browser rather than embedding external search results inside BRITUME. Apply the new SQL migration before testing Rooms or feed publisher permissions.
