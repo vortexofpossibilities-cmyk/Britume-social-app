@@ -28,7 +28,10 @@ function MoreScreen() {
 
   const openRooms = () => router.push('/rooms' as never);
   const openGlobalSearch = () => router.push('/global-search' as never);
+  const openGlobalFeed = () => router.push('/global-feed' as never);
   const openInvites = () => router.push('/invite-friends' as never);
+  const openDownloads = () => router.push('/downloads' as never);
+  const openReels = () => router.push('/reels' as never);
 
   const openInformation = () => {
     Alert.alert(
@@ -101,9 +104,24 @@ function MoreScreen() {
           <Text style={styles.rowText}>Global Search</Text>
           <Ionicons name="chevron-forward" size={19} color={theme.muted} />
         </Pressable>
+        <Pressable onPress={openGlobalFeed} style={({ pressed }) => [styles.row, styles.rowDivider, pressed && styles.rowPressed]}>
+          <View style={styles.iconTile}><Ionicons name="earth-outline" size={21} color={theme.cyan} /></View>
+          <Text style={styles.rowText}>BRITUME Global Feed</Text>
+          <Ionicons name="chevron-forward" size={19} color={theme.muted} />
+        </Pressable>
         <Pressable onPress={openInvites} style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
           <View style={styles.iconTile}><Ionicons name="person-add-outline" size={21} color={theme.cyan} /></View>
           <Text style={styles.rowText}>Invite friends</Text>
+          <Ionicons name="chevron-forward" size={19} color={theme.muted} />
+        </Pressable>
+        <Pressable onPress={openReels} style={({ pressed }) => [styles.row, styles.rowDivider, pressed && styles.rowPressed]}>
+          <View style={styles.iconTile}><Ionicons name="play-circle-outline" size={21} color={theme.cyan} /></View>
+          <Text style={styles.rowText}>Videos & Reels</Text>
+          <Ionicons name="chevron-forward" size={19} color={theme.muted} />
+        </Pressable>
+        <Pressable onPress={openDownloads} style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
+          <View style={styles.iconTile}><Ionicons name="download-outline" size={21} color={theme.cyan} /></View>
+          <Text style={styles.rowText}>Downloads</Text>
           <Ionicons name="chevron-forward" size={19} color={theme.muted} />
         </Pressable>
       </View>
