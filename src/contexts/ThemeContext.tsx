@@ -25,6 +25,7 @@ import {
 const THEME_MODE_STORAGE_KEY = '@britume_settings_dark_mode';
 const MATERIAL_THEME_STORAGE_KEY = '@britume_material_theme';
 const ACCENT_COLOUR_STORAGE_KEY = '@britume_accent_colour';
+const SOCIAL_THEME_REFRESH_KEY = '@britume_social_theme_refresh_v1';
 
 // --------------------------------------------------
 // TYPES
@@ -188,7 +189,7 @@ export function ThemeProvider({
 }: {
   children: ReactNode;
 }) {
-  const [mode, setModeState] = useState<ThemeMode>('dark');
+  const [mode, setModeState] = useState<ThemeMode>('light');
 
   const [selectedTheme, setSelectedThemeState] =
     useState<string>(DEFAULT_THEME_ID);
@@ -211,17 +212,25 @@ export function ThemeProvider({
           savedMode,
           savedMaterialTheme,
           savedAccent,
+          socialThemeRefresh,
         ] = await Promise.all([
           AsyncStorage.getItem(THEME_MODE_STORAGE_KEY),
           AsyncStorage.getItem(MATERIAL_THEME_STORAGE_KEY),
           AsyncStorage.getItem(ACCENT_COLOUR_STORAGE_KEY),
+          AsyncStorage.getItem(SOCIAL_THEME_REFRESH_KEY),
         ]);
 
         if (!active) return;
 
-        // Restore the user's saved appearance. Support the older boolean
-        // storage values as well as the newer explicit mode names.
-        setModeState(savedMode === 'light' || savedMode === 'false' ? 'light' : 'dark');
+        // First launch after the social redesign uses the familiar light theme.
+        // After that, keep any explicit light/dark choice the member makes.
+        if (socialThemeRefresh !== 'true') {
+          setModeState('light');
+          await AsyncStorage.setItem(THEME_MODE_STORAGE_KEY, 'light');
+          await AsyncStorage.setItem(SOCIAL_THEME_REFRESH_KEY, 'true');
+        } else {
+          setModeState(savedMode === 'dark' || savedMode === 'true' ? 'dark' : 'light');
+        }
 
         const validTheme = THEME_STYLES.some(
           (item) => item.id === savedMaterialTheme,
@@ -315,7 +324,7 @@ export function ThemeProvider({
   const activeTheme = useMemo<ExtendedTheme>(() => {
     const base = mode === 'dark' ? darkTheme : lightTheme;
     const material = getThemeStyle(DEFAULT_THEME_ID);
-    const accent = '#087BFF';
+    const accent = '#1877F2';
 
     // Deep sculpted clay surfaces in both modes, with a softer daylight
     // palette for light mode and high-contrast recessed shadows for dark.
@@ -327,10 +336,10 @@ export function ThemeProvider({
           shadow: '#02050B', gradient: ['#17345A', '#0B1425', '#050914'] as [string, string, string],
         }
       : {
-          bg: '#E8EEF7', panel: '#F4F7FC', panel2: '#E3EAF5',
-          panel3: '#DCE5F1', text: '#17263D', muted: '#61738C',
-          border: 'rgba(8,91,190,0.20)', borderStrong: '#A97822',
-          shadow: '#AAB8CB', gradient: ['#FFFFFF', '#E8EEF7', '#DCE6F2'] as [string, string, string],
+          bg: '#F0F2F5', panel: '#FFFFFF', panel2: '#F7F8FA',
+          panel3: '#E4E6EB', text: '#1C1E21', muted: '#65676B',
+          border: '#E4E6EB', borderStrong: '#1877F2',
+          shadow: '#DADDE2', gradient: ['#FFFFFF', '#F0F2F5', '#E4E6EB'] as [string, string, string],
         };
 
     const glass = palette.panel;
@@ -342,9 +351,9 @@ export function ThemeProvider({
     const clayPurple = palette.gradient[0];
     const clayPressed = palette.panel3;
 
-    const glowBlue = mode === 'dark' ? 'rgba(8,123,255,0.48)' : 'rgba(8,123,255,0.22)';
-    const glowPurple = mode === 'dark' ? 'rgba(8,123,255,0.20)' : 'rgba(8,123,255,0.10)';
-    const glowGold = mode === 'dark' ? 'rgba(217,168,62,0.38)' : 'rgba(169,120,34,0.20)';
+    const glowBlue = mode === 'dark' ? 'rgba(8,123,255,0.32)' : 'rgba(24,119,242,0.10)';
+    const glowPurple = mode === 'dark' ? 'rgba(8,123,255,0.16)' : 'rgba(24,119,242,0.06)';
+    const glowGold = mode === 'dark' ? 'rgba(217,168,62,0.24)' : 'rgba(24,119,242,0.06)';
 
     return {
       ...base,
@@ -367,9 +376,9 @@ export function ThemeProvider({
       accent,
 
       // Theme-specific highlights
-      highlight: mode === 'dark' ? '#F1C66B' : '#A97822',
-      gold: mode === 'dark' ? '#D9A83E' : '#A97822',
-      yellow: mode === 'dark' ? '#F1C66B' : '#B88935',
+      highlight: mode === 'dark' ? '#F1C66B' : '#1877F2',
+      gold: mode === 'dark' ? '#D9A83E' : '#1877F2',
+      yellow: mode === 'dark' ? '#F1C66B' : '#1877F2',
 
       // Borders and shadows
       border: palette.border,
@@ -425,7 +434,7 @@ export function ThemeProvider({
       // Brand aliases
       oilBlue: accent,
       oilGrey: material.muted,
-      oilYellow: mode === 'dark' ? '#D9A83E' : '#A97822',
+      oilYellow: mode === 'dark' ? '#D9A83E' : '#1877F2',
 
       // Material theme metadata
       materialStyle: material,
