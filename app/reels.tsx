@@ -18,7 +18,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { router, useFocusEffect } from 'expo-router';
 
-import { fetchPublicPosts, fetchPostInteractions, toggleLike, fetchCommentsForPost, createComment, type FeedPost, type PostComment } from '../src/lib/posts';
+import { fetchPublicPosts, fetchPostInteractions, toggleLike, toggleSave, fetchCommentsForPost, createComment, type FeedPost, type PostComment } from '../src/lib/posts';
+import { downloadVideo } from '../src/lib/downloads';
 import { supabase } from '../src/lib/supabase';
 import { withThemeBackground } from '../src/components/ThemeScreen';
 
@@ -104,6 +105,8 @@ function VideosScreen() {
   const [loopEnabled, setLoopEnabled] = useState(true);
   const [myId, setMyId] = useState('');
   const [likedPostIds, setLikedPostIds] = useState<string[]>([]);
+  const [savedPostIds, setSavedPostIds] = useState<string[]>([]);
+  const [downloadingPostId, setDownloadingPostId] = useState('');
   const [commentsVisible, setCommentsVisible] = useState(false);
   const [commentPost, setCommentPost] = useState<FeedPost | null>(null);
   const [comments, setComments] = useState<PostComment[]>([]);
@@ -160,6 +163,7 @@ function VideosScreen() {
       try {
         const interactions = await fetchPostInteractions(videos.map(post => post.id), currentUserId || undefined);
         setLikedPostIds(Object.keys(interactions).filter(postId => interactions[postId]?.liked));
+        setSavedPostIds(Object.keys(interactions).filter(postId => interactions[postId]?.saved));
       } catch (interactionError) {
         console.warn('Could not load Reel likes:', interactionError);
         setLikedPostIds([]);
@@ -196,6 +200,23 @@ function VideosScreen() {
     } catch (error: any) {
       Alert.alert('Like failed', error?.message || 'Could not update your like.');
     }
+  };
+
+  const handleSave = async (post: FeedPost) => {
+    if (!myId) { Alert.alert('Sign in required', 'Sign in to save this video.'); return; }
+    const wasSaved = savedPostIds.includes(post.id);
+    try { await toggleSave(post.id, myId, wasSaved); setSavedPostIds(previous => wasSaved ? previous.filter(id => id !== post.id) : [...previous, post.id]); }
+    catch (error: any) { Alert.alert('Save failed', error?.message || 'Could not save this video.'); }
+  };
+
+  const handleDownload = async (post: FeedPost) => {
+    const video = post.media?.find(media => media.media_type?.toLowerCase() === 'video' && !!media.url);
+    if (!video?.url) { Alert.alert('Download unavailable', 'This video has no downloadable media file.'); return; }
+    if (downloadingPostId) return;
+    setDownloadingPostId(post.id);
+    try { await downloadVideo(post.id, video.url, post.content || 'BRITUME video'); Alert.alert('Downloaded', 'The video is saved in BRITUME Downloads on this device.'); }
+    catch (error: any) { Alert.alert('Download failed', error?.message || 'This video may not allow downloads.'); }
+    finally { setDownloadingPostId(''); }
   };
 
   const openComments = async (post: FeedPost) => {
@@ -256,6 +277,18 @@ function VideosScreen() {
           <Pressable style={styles.actionItem} onPress={() => void handleLike(item)} accessibilityLabel="Like Reel">
             <Ionicons name={likedPostIds.includes(item.id) ? 'heart' : 'heart-outline'} size={29} color={likedPostIds.includes(item.id) ? '#FF4668' : '#FFFFFF'} />
             <Text style={styles.actionLabel}>Like</Text>
+          </Pressable>
+          <Pressable style={styles.actionItem} onPress={() => void handleSave(item)} accessibilityLabel="Save video">
+            <Ionicons name={savedPostIds.includes(item.id) ? 'bookmark' : 'bookmark-outline'} size={26} color={savedPostIds.includes(item.id) ? '#31D7F2' : '#FFFFFF'} />
+            <Text style={styles.actionLabel}>{savedPostIds.includes(item.id) ? 'Saved' : 'Save'}</Text>
+          </Pressable>
+          <Pressable style={styles.actionItem} onPress={() => void handleDownload(item)} accessibilityLabel="Download video" disabled={!!downloadingPostId}>
+            {downloadingPostId === item.id ? <ActivityIndicator color="#FFFFFF" /> : <Ionicons name="download-outline" size={26} color="#FFFFFF" />}
+            <Text style={styles.actionLabel}>Download</Text>
+          </Pressable>
+          <Pressable style={styles.actionItem} onPress={() => void shareReel(item)} accessibilityLabel="Share video">
+            <Ionicons name="share-social-outline" size={26} color="#FFFFFF" />
+            <Text style={styles.actionLabel}>Share</Text>
           </Pressable>
           <Pressable style={styles.actionItem} onPress={() => void openComments(item)} accessibilityLabel="Open comments">
             <Ionicons name="chatbubble-ellipses-outline" size={27} color="#FFFFFF" />

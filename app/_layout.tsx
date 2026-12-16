@@ -149,9 +149,6 @@ function RootNavigator() {
         />
       </Stack>
 
-      <View pointerEvents="box-none" style={styles.aiOverlay}>
-        <FloatingBritumeAI />
-      </View>
     </ThemeBackground>
   );
 }
