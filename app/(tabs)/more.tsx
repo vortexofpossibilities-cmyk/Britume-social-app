@@ -28,6 +28,7 @@ function MoreScreen() {
 
   const openRooms = () => router.push('/rooms' as never);
   const openGlobalSearch = () => router.push('/global-search' as never);
+  const openInvites = () => router.push('/invite-friends' as never);
 
   const openInformation = () => {
     Alert.alert(
@@ -98,6 +99,11 @@ function MoreScreen() {
         <Pressable onPress={openGlobalSearch} style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
           <View style={styles.iconTile}><Ionicons name="globe-outline" size={21} color={theme.cyan} /></View>
           <Text style={styles.rowText}>Global Search</Text>
+          <Ionicons name="chevron-forward" size={19} color={theme.muted} />
+        </Pressable>
+        <Pressable onPress={openInvites} style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
+          <View style={styles.iconTile}><Ionicons name="person-add-outline" size={21} color={theme.cyan} /></View>
+          <Text style={styles.rowText}>Invite friends</Text>
           <Ionicons name="chevron-forward" size={19} color={theme.muted} />
         </Pressable>
       </View>
