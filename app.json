@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "BRITUME",
@@ -10,6 +11,9 @@
       "expo-router",
       "expo-secure-store"
     ],
+    "experiments": {
+      "baseUrl": "/Britume-social-app"
+    },
     "web": {
       "bundler": "metro",
       "output": "single"
