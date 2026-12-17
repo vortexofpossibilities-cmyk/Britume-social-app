@@ -13,6 +13,8 @@ export type GlobalFeedItem = {
   published_at: string | null;
   provider: string;
   embed_url: string | null;
+  country_code?: string | null;
+  category?: string | null;
 };
 
 const FEED_ENDPOINT = process.env.EXPO_PUBLIC_BRITUME_GLOBAL_FEED_URL?.trim();
@@ -36,6 +38,8 @@ function normalizeItem(value: any): GlobalFeedItem | null {
     published_at: typeof value.published_at === 'string' ? value.published_at : null,
     provider: String(value.provider ?? 'external').slice(0, 80),
     embed_url: safeUrl(value.embed_url),
+    country_code: typeof value.country_code === 'string' ? value.country_code.toUpperCase() : null,
+    category: typeof value.category === 'string' ? value.category.toLowerCase() : null,
   };
 }
 
@@ -44,10 +48,16 @@ function normalizeItem(value: any): GlobalFeedItem | null {
  * from the mobile app. The backend must enforce provider terms, licensing,
  * attribution, moderation, caching and rate limits.
  */
-export async function fetchGlobalExternalContent(kind?: GlobalContentType): Promise<GlobalFeedItem[]> {
+export async function fetchGlobalExternalContent(options?: { kind?: GlobalContentType; countryCode?: string | null; categories?: string[] }): Promise<GlobalFeedItem[]> {
   let endpointItems: GlobalFeedItem[] = [];
   if (FEED_ENDPOINT) {
-    const response = await fetch(FEED_ENDPOINT, { headers: { Accept: 'application/json' } });
+    const params: string[] = [];
+    if (options?.countryCode) params.push(`country=${encodeURIComponent(options.countryCode)}`);
+    if (options?.categories?.length) params.push(`categories=${encodeURIComponent(options.categories.join(','))}`);
+    if (options?.kind) params.push(`type=${encodeURIComponent(options.kind)}`);
+    const separator = FEED_ENDPOINT.includes('?') ? '&' : '?';
+    const requestUrl = params.length ? `${FEED_ENDPOINT}${separator}${params.join('&')}` : FEED_ENDPOINT;
+    const response = await fetch(requestUrl, { headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`Global feed service returned ${response.status}.`);
     const payload = await response.json();
     const raw = Array.isArray(payload) ? payload : payload.items;
@@ -55,10 +65,13 @@ export async function fetchGlobalExternalContent(kind?: GlobalContentType): Prom
     endpointItems = raw.map(normalizeItem).filter((x: GlobalFeedItem | null): x is GlobalFeedItem => Boolean(x));
   } else if (supabase) {
     const query = supabase.from('external_feed_items')
-      .select('id,title,description,content_type,source_name,source_url,media_url,thumbnail_url,published_at,provider,embed_url')
+      .select('id,title,description,content_type,source_name,source_url,media_url,thumbnail_url,published_at,provider,embed_url,country_code,category')
       .eq('is_published', true)
       .order('published_at', { ascending: false })
       .limit(60);
+    if (options?.countryCode) query.or(`country_code.eq.${options.countryCode},country_code.is.null`);
+    if (options?.categories?.length) query.in('category', options.categories);
+    if (options?.kind) query.eq('content_type', options.kind);
     const { data, error } = await query;
     if (error) {
       if (/does not exist|schema cache/i.test(error.message)) return [];
@@ -66,7 +79,12 @@ export async function fetchGlobalExternalContent(kind?: GlobalContentType): Prom
     }
     endpointItems = (data ?? []).map(normalizeItem).filter((x: GlobalFeedItem | null): x is GlobalFeedItem => Boolean(x));
   }
-  return kind ? endpointItems.filter(item => item.content_type === kind) : endpointItems;
+  return endpointItems.filter(item => {
+    if (options?.kind && item.content_type !== options.kind) return false;
+    if (options?.countryCode && item.country_code && item.country_code !== options.countryCode) return false;
+    if (options?.categories?.length && item.category && !options.categories.includes(item.category)) return false;
+    return true;
+  });
 }
 
 export const globalFeedConnection = {
