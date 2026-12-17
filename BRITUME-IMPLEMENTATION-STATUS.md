@@ -106,3 +106,10 @@ Important limits:
 Added `app/global-feed.tsx` with For You, Videos, Posts and News filters; it combines BRITUME public posts with normalized external feed items. Added `src/lib/globalFeed.ts`, which reads from a configurable trusted backend endpoint or the read-only `external_feed_items` Supabase table. Added the SQL migration `supabase/migrations/202612160002_external_global_feed.sql`, a More-menu entry, and `BRITUME-GLOBAL-FEED-SETUP.md` with the endpoint contract and provider setup requirements.
 
 This is integration-ready scaffolding, not a live external content integration. No provider credentials are present and no provider-specific API has been connected. Real external items appear only after the user configures a trusted backend or populates the Supabase table. Direct permitted HTTPS video files can play in the feed; other providers open their approved source/embed URL. Full provider-specific embedded players, OAuth and recommendation ranking still require provider setup and testing.
+
+
+## Content discovery preferences update — 17 December 2026
+
+Added a content-preferences screen with device-region suggestion, manual country override, All countries, and selectable interest categories. Preferences are saved locally with AsyncStorage. The Global Feed passes country/category filters to the configured backend and supports optional country/category columns in the external feed cache. The country suggestion uses the device locale region, not GPS; users can override it. The country picker uses a broad ISO region-code list; display-name coverage depends on the device internationalization runtime. The backend must be updated to honour query parameters before external content is filtered server-side. Provider API credentials and live ingestion are not configured by this update.
+
+Verification: dependency installation, typecheck, Android build and live Supabase tests have not been run in this environment.

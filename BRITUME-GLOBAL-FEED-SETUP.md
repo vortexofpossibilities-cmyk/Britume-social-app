@@ -52,3 +52,7 @@ If you do not configure the endpoint, the app reads published rows from `externa
 - External platform embeds may need provider-specific native/web players. This version plays permitted direct HTTPS video files and links to other provider pages/embed URLs; it does not claim to support every platform's embedded player.
 - The global screen combines external items with BRITUME public posts. The existing Home and Reels screens remain in place.
 - Run `npm install`, `npm run typecheck`, `npm run build`, then test Android and web after configuring environment variables and Supabase.
+
+
+## User country and interest filters
+The app sends optional `country`, `categories` (comma-separated) and `type` query parameters to the configured endpoint. The backend should filter its cached provider results using these values. Include `country_code` and `category` in returned item records when known. A missing `country` means all countries; a missing `categories` means all topics. See `BRITUME-CONTENT-PREFERENCES-SETUP.md`.
