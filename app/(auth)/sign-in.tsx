@@ -16,6 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link, router } from 'expo-router';
 
 import { supabase } from '../../src/lib/supabase';
+import { loadContentPreferences } from '../../src/lib/contentPreferences';
 
 import { withThemeBackground } from '../../src/components/ThemeScreen';
 
@@ -67,7 +68,9 @@ function SignIn() {
         return;
       }
 
-      router.replace('/(tabs)' as never);
+      const preferences = await loadContentPreferences();
+      if (preferences.completed) router.replace('/(tabs)' as never);
+      else router.replace({ pathname: '/content-preferences', params: { returnTo: 'tabs' } } as never);
     } catch (error) {
       setMessage(
         error instanceof Error
